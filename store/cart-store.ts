@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { CartItem } from "@/types/cart";
@@ -64,11 +64,13 @@ export const useCartStore = create<CartState>()(
  * false negative.
  */
 export function useCartHasHydrated() {
-  const [hasHydrated, setHasHydrated] = useState(() => useCartStore.persist.hasHydrated());
-
-  useEffect(() => {
-    return useCartStore.persist.onFinishHydration(() => setHasHydrated(true));
-  }, []);
-
-  return hasHydrated;
+  // `useSyncExternalStore` is the SSR-safe way to read the persist store's
+  // hydration flag: the server snapshot is always `false`, so `persist` is
+  // never touched during the production prerender (where it is unavailable),
+  // and React reconciles the client value without a hydration mismatch.
+  return useSyncExternalStore(
+    (onStoreChange) => useCartStore.persist.onFinishHydration(onStoreChange),
+    () => useCartStore.persist.hasHydrated(),
+    () => false
+  );
 }
