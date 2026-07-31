@@ -1,0 +1,306 @@
+import type { Category, Product } from "@/types/product";
+
+export const categories: Category[] = [
+  {
+    slug: "akara",
+    name: "Akara",
+    description: "Golden fried bean cakes, made fresh the traditional way.",
+  },
+  {
+    slug: "bread",
+    name: "Bread",
+    description: "Soft, freshly baked bread to pair with any breakfast.",
+  },
+  {
+    slug: "pap",
+    name: "Pap (Akamu)",
+    description: "Smooth, comforting fermented corn pudding.",
+  },
+  {
+    slug: "kuli-kuli",
+    name: "Kuli-Kuli",
+    description: "Crunchy roasted groundnut snacks, classic and spiced.",
+  },
+  {
+    slug: "beverages",
+    name: "Beverages",
+    description: "Hot, cold, and traditional drinks to complete your meal.",
+  },
+  {
+    slug: "roasted-corn",
+    name: "Roasted Corn",
+    description: "Fire-roasted corn, a nostalgic street favorite.",
+  },
+  {
+    slug: "market-items",
+    name: "Market Items & Grocery",
+    description: "Fresh produce and pantry staples, market-picked daily.",
+  },
+  {
+    slug: "combos",
+    name: "Breakfast Combos",
+    description: "Curated breakfast bundles for a complete, no-fuss meal.",
+  },
+];
+
+export const products: Product[] = [
+  // Akara
+  {
+    slug: "classic-akara",
+    categorySlug: "akara",
+    name: "Classic Akara",
+    description: "Fluffy, golden-fried bean cakes made fresh to order.",
+    price: 1200,
+    image: "/images/akara/Akara.jpeg",
+  },
+  {
+    slug: "spicy-akara",
+    categorySlug: "akara",
+    name: "Spicy Akara",
+    description: "Classic akara with an extra kick of pepper.",
+    price: 1300,
+    image: "/images/akara/spicy-akaras.jpg",
+  },
+  {
+    slug: "pepper-mix-akara",
+    categorySlug: "akara",
+    name: "Pepper Mix Akara",
+    description: "Akara blended with a bold, house pepper mix.",
+    price: 1300,
+    image: "/images/akara/pepper-mix-akara.jpg",
+  },
+  {
+    slug: "family-pack-akara",
+    categorySlug: "akara",
+    name: "Family Pack Akara",
+    description: "A generous shareable portion, perfect for the household.",
+    price: 3500,
+    image: "/images/akara/Family-Pack-Akara.jpg",
+    featured: true,
+  },
+
+  // Bread
+  {
+    slug: "fresh-agege-bread",
+    categorySlug: "bread",
+    name: "Fresh Agege Bread",
+    description: "Soft, pillowy bread baked fresh in the traditional style.",
+    price: 1500,
+    image: "/images/bread/Fresh-Agege-Bread.jpg",
+  },
+  {
+    slug: "milky-bread",
+    categorySlug: "bread",
+    name: "Milky Bread",
+    description: "Rich, slightly sweet bread with a tender crumb.",
+    price: 1800,
+    image: "/images/bread/milky-bread.jpg",
+  },
+  {
+    slug: "wheat-bread",
+    categorySlug: "bread",
+    name: "Wheat Bread",
+    description: "A wholesome, hearty wheat loaf for a balanced breakfast.",
+    price: 2000,
+    image: "/images/bread/Wheat-Bread.webp",
+  },
+  {
+    slug: "mini-bread-rolls",
+    categorySlug: "bread",
+    name: "Mini Bread Rolls",
+    description: "Bite-sized soft rolls, great for sharing or snacking.",
+    price: 1200,
+    image: "/images/bread/Mini-Bread-Rolls.jpg",
+  },
+
+  // Pap
+  {
+    slug: "white-pap",
+    categorySlug: "pap",
+    name: "White Pap",
+    description: "Smooth, mild fermented corn pudding, a breakfast classic.",
+    price: 800,
+    image: "/images/pap/white-pap.jpg",
+  },
+  {
+    slug: "yellow-pap",
+    categorySlug: "pap",
+    name: "Yellow Pap",
+    description: "Corn pap with a golden hue and a slightly richer taste.",
+    price: 800,
+    image: "/images/pap/yellow-pap.webp",
+  },
+  {
+    slug: "brown-pap",
+    categorySlug: "pap",
+    name: "Brown Pap (Guinea Corn)",
+    description: "Hearty guinea corn pap with a deep, earthy flavor.",
+    price: 900,
+    image: "/images/pap/brown-pap.jpg",
+  },
+
+  // Kuli-Kuli
+  {
+    slug: "classic-kuli-kuli",
+    categorySlug: "kuli-kuli",
+    name: "Classic Kuli-Kuli",
+    description: "Crunchy, roasted groundnut snack, a Northern favorite.",
+    price: 700,
+    image: "/images/kuli-kuli/Classic-Kuli-kuli.jpg",
+  },
+  {
+    slug: "spicy-kuli-kuli",
+    categorySlug: "kuli-kuli",
+    name: "Spicy Kuli-Kuli",
+    description: "Classic kuli-kuli with a bold, peppery finish.",
+    price: 750,
+    image: "/images/kuli-kuli/Spicy-Kuli-kuli.jpg",
+  },
+  {
+    slug: "premium-kuli-kuli-pack",
+    categorySlug: "kuli-kuli",
+    name: "Premium Kuli-Kuli Pack",
+    description: "A larger, shareable pack of our signature kuli-kuli.",
+    price: 2000,
+    image: "/images/kuli-kuli/Premium-Kuli-kuli-Pack.jpg",
+  },
+
+  // Beverages
+  {
+    slug: "hot-tea",
+    categorySlug: "beverages",
+    name: "Hot Tea",
+    description: "A warm cup of tea to start the morning right.",
+    price: 600,
+    image: "/images/beverages/hot-drinks/hot-tea.jpg",
+  },
+  {
+    slug: "hot-coffee",
+    categorySlug: "beverages",
+    name: "Hot Coffee",
+    description: "Freshly brewed coffee, hot and comforting.",
+    price: 700,
+    image: "/images/beverages/hot-drinks/hot-coffee.jpg",
+  },
+  {
+    slug: "zobo",
+    categorySlug: "beverages",
+    name: "Zobo",
+    description: "Chilled hibiscus drink, naturally spiced and refreshing.",
+    price: 900,
+    image: "/images/beverages/trad-drinks/Zobo.jpg",
+  },
+  {
+    slug: "kunu",
+    categorySlug: "beverages",
+    name: "Kunu",
+    description: "Traditional grain-based drink, mildly sweet and nourishing.",
+    price: 900,
+    image: "/images/beverages/trad-drinks/kunu.jpg",
+  },
+  {
+    slug: "fresh-orange-juice",
+    categorySlug: "beverages",
+    name: "Fresh Orange Juice",
+    description: "Freshly squeezed orange juice, no added sugar.",
+    price: 1200,
+    image: "/images/beverages/trad-drinks/Fresh-Orange-Juice.jpg",
+    featured: true,
+  },
+  {
+    slug: "chocolate-drink",
+    categorySlug: "beverages",
+    name: "Chocolate Drink",
+    description: "Rich, warm chocolate drink for a comforting treat.",
+    price: 1000,
+    image: "/images/beverages/Chocolate-Drink.jpg",
+  },
+  {
+    slug: "cold-bottled-water",
+    categorySlug: "beverages",
+    name: "Cold Bottled Water",
+    description: "Chilled bottled water, always on hand.",
+    price: 300,
+    image: "/images/beverages/Cold-Bottled-Water.jpg",
+  },
+  {
+    slug: "assorted-cold-drinks",
+    categorySlug: "beverages",
+    name: "Assorted Cold Drinks",
+    description: "A selection of chilled soft drinks.",
+    price: 500,
+    image: "/images/beverages/cold-drinks.jpg",
+  },
+
+  // Roasted Corn
+  {
+    slug: "roasted-corn",
+    categorySlug: "roasted-corn",
+    name: "Roasted Corn",
+    description: "Fire-roasted corn on the cob, smoky and sweet.",
+    price: 500,
+    image: "/images/roasted-corn/Roasted-Corn.jpg",
+  },
+
+  // Market Items & Grocery
+  {
+    slug: "fresh-tomatoes",
+    categorySlug: "market-items",
+    name: "Fresh Tomatoes",
+    description: "Ripe, market-picked tomatoes, sold fresh daily.",
+    price: 1500,
+    image: "/images/market-items/Fresh-Tomatoes.jpg",
+  },
+  {
+    slug: "fresh-onion",
+    categorySlug: "market-items",
+    name: "Fresh Onion",
+    description: "Fresh onions, a kitchen staple sourced daily.",
+    price: 1000,
+    image: "/images/market-items/Fresh-Onion.webp",
+  },
+  {
+    slug: "fresh-pepper",
+    categorySlug: "market-items",
+    name: "Fresh Pepper",
+    description: "Fresh, fiery peppers picked at peak ripeness.",
+    price: 1200,
+    image: "/images/market-items/Fresh-Pepper.jpeg",
+  },
+  {
+    slug: "grocery-bundle",
+    categorySlug: "market-items",
+    name: "Grocery Bundle",
+    description: "A curated bundle of everyday grocery essentials.",
+    price: 5000,
+    image: "/images/market-items/grocery.jpg",
+  },
+  {
+    slug: "spicy-grocery-bundle",
+    categorySlug: "market-items",
+    name: "Spicy Grocery Bundle",
+    description: "A grocery bundle built around fresh peppers and spice.",
+    price: 5500,
+    image: "/images/market-items/spicy-grocery.jpg",
+  },
+
+  // Breakfast Combos
+  {
+    slug: "classic-combo",
+    categorySlug: "combos",
+    name: "Classic Combo",
+    description: "Akara, bread, and a hot drink, our everyday favorite.",
+    price: 2500,
+    image: "/images/combos/classic-combo.jpg",
+    featured: true,
+  },
+  {
+    slug: "premium-combo",
+    categorySlug: "combos",
+    name: "Premium Combo",
+    description: "A fuller spread of akara, pap, bread, and a drink of choice.",
+    price: 4500,
+    image: "/images/combos/premium-combo.jpg",
+    featured: true,
+  },
+];

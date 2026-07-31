@@ -3,7 +3,7 @@
 ## Ìyálákàrà Express — Product & Technical Architecture
 
 **Source of truth:** `CLAUDE.md` (engineering constraints), `PRD.md` (product requirements)
-**Status:** Draft for approval
+**Status:** Approved
 
 This document translates the PRD's user journey and requirements into a concrete information architecture and technical structure. It is intentionally simple, matching the bootcamp's no-backend, mock-data constraints, while leaving clear extension points for future work (real checkout, persistence, admin) without requiring a rewrite.
 

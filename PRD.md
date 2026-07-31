@@ -2,7 +2,7 @@
 
 ## Ìyálákàrà Express
 
-**Status:** Draft for approval
+**Status:** Approved
 **Source of truth:** `CLAUDE.md`
 **Author:** Product and Engineering (AI-assisted, three-day bootcamp)
 

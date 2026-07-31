@@ -4,7 +4,7 @@
 
 **Source of truth:** `CLAUDE.md` (engineering constraints), `PRD.md` (product requirements), `ARCHITECTURE.md` (technical structure)
 **Reference material:** Approved brand photography (`Oluremi-Tinubu-Iyalakara-Express-*.png`) and logo mark
-**Status:** Draft for approval
+**Status:** Approved
 
 This system defines the visual language for Ìyálákàrà Express. Color, type, and spacing choices below are sampled directly from the approved brand photography and logo (deep green apron and wordmark, gold accent badge and jewelry, warm cream signage). If an official brand style guide exists separately, it takes precedence per the `CLAUDE.md` decision hierarchy; this document should be reconciled against it before final implementation.
 
