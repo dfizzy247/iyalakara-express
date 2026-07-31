@@ -6,6 +6,8 @@ import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useCartStore, useCartHasHydrated } from "@/store/cart-store";
 import { formatCurrency } from "@/lib/utils/format-currency";
+import { DeliveryCountdown } from "@/components/checkout/delivery-countdown";
+import { OrderStatusTimeline } from "@/components/checkout/order-status-timeline";
 
 export default function ConfirmationPage() {
   const router = useRouter();
@@ -79,6 +81,11 @@ export default function ConfirmationPage() {
           <p className="text-muted-foreground">{lastOrder.delivery.address}</p>
           <p className="text-muted-foreground">{lastOrder.delivery.phone}</p>
         </div>
+      </div>
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <DeliveryCountdown />
+        <OrderStatusTimeline />
       </div>
 
       <div className="mt-8 flex justify-center">
