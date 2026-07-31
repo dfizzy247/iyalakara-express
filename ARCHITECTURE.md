@@ -231,6 +231,8 @@ No API routes are required for this build. Per `CLAUDE.md` and the PRD's out-of-
 
 **Decision note:** Introducing an API route now, only to call it from the same app with mock data behind it, would add indirection without benefit. Isolating the boundary in `lib/services/` achieves the same future-proofing more simply.
 
+**Day 3 amendment (2026-07-31).** This decision was revised during the Day 3 production milestone. A minimal, database-free API layer was introduced using Next.js Route Handlers (`GET /api/menu`, `POST /api/orders`, `GET /api/orders/:id`) to demonstrate a clean API contract for portfolio purposes. The handlers reuse the existing catalog module, cart utilities, and `submitOrder` service, so no database, auth, or new dependency was added and the no-backend-infrastructure constraint still holds. `POST /api/orders` recomputes pricing server-side and never trusts client-sent totals. `GET /api/orders/:id` reads from an in-memory store and is therefore not durable on a serverless deployment. Full trade-off: `DAY3_PRODUCTION_PLAYBOOK.md` Milestone 2.
+
 ### 3.7 Location Summary
 
 | Concern | Location |
@@ -253,7 +255,7 @@ The following architectural decisions are approved and should remain stable duri
 2. **Server Components by default; Client Components only where interactivity is required** (add-to-cart control, cart page, checkout form, header cart badge). Browsing pages stay server-rendered against static mock data.
 3. **Single global store (Zustand) scoped to cart state only.** No other cross-page global state is introduced.
 4. **Catalog data lives in one typed module** (`lib/data/menu.ts`), sourced from the current category set (Akara, Bread, Pap, Kuli-Kuli, Beverages, Roasted Corn, Market Items & Grocery, Breakfast Combos).
-5. **No API routes in this build.** Order submission is isolated behind `lib/services/order.ts` as a simulated async function, providing a clean seam for a future real backend without a v1 rewrite.
+5. **No API routes in this build.** Order submission is isolated behind `lib/services/order.ts` as a simulated async function, providing a clean seam for a future real backend without a v1 rewrite. _(Amended Day 3, 2026-07-31: a minimal database-free API layer was added over this seam. See §3.6 Day 3 amendment.)_
 6. **Product assets are relocated to `public/images/<category>/`** to enable `next/image` optimization, replacing the current top-level asset folders.
 7. **Checkout state is local to the checkout page**; it is not persisted or added to global state, consistent with the PRD's decision that there is no order history or account system.
 8. **Component reuse across routes** (`ProductCard`, `AddToCartButton`, `Header`, `Footer`) is required before introducing new, route-specific variants.

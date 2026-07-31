@@ -20,7 +20,7 @@ Translate the trust and warmth of the "Ìyálákàrà" (traditional akara seller
 - **Pattern:** Next.js App Router, Server Components by default; Client Components only for genuinely interactive islands (add-to-cart, cart page, checkout form, header cart badge).
 - **Routes:** `/`, `/menu`, `/menu/[category]`, `/menu/[category]/[product]`, `/cart`, `/checkout`, `/checkout/confirmation`. Category/product routes are statically generated from the mock data module.
 - **State:** One Zustand store (`cart-store.ts`), persisted to `sessionStorage` via Zustand's `persist` middleware — this covers both cart contents and the last submitted order, so it survives a page refresh within a tab but clears when the tab closes. No second store. Checkout form state is local (React Hook Form), never lifted to global state.
-- **No API routes in v1.** Order submission is a mock async function in `lib/services/order.ts`, isolated as the seam for a future real backend.
+- **No API routes in v1.** Order submission is a mock async function in `lib/services/order.ts`, isolated as the seam for a future real backend. _(Amended Day 3, 2026-07-31: a minimal, database-free API layer, `GET /api/menu`, `POST /api/orders`, `GET /api/orders/:id`, was added over this seam using Next.js Route Handlers. It reuses existing modules and adds no database, auth, or dependency. See `ARCHITECTURE.md` §3.6 Day 3 amendment and `DAY3_PRODUCTION_PLAYBOOK.md` Milestone 2.)_
 - **No product variants.** Every catalog image is an independent, flat product (confirmed against the actual asset folders — e.g., Akara's four images are four separate products, not one product with four variants). No `VariantSelector` component or variant-aware pricing/cart logic.
 - **Combos are fixed, non-customizable SKUs** — a single product with a static description of contents, not a bundling/configuration engine.
 - Full detail: `ARCHITECTURE.md`.
@@ -82,7 +82,7 @@ Authentication, user accounts, order history, admin dashboard, real payment proc
 
 ## 10. Non-Negotiable Engineering Rules
 
-- No backend, no auth, no database, no admin surface — mock data only.
+- No auth, no database, no admin surface — mock data only. _(Day 3: a minimal, database-free API layer of Next.js Route Handlers over the existing mock data was added for portfolio demonstration; no database, auth, or admin was introduced. See §3 amendment.)_
 - No product variant system — one image, one product.
 - Single Zustand store, persisted via `sessionStorage`; no second global store.
 - Gold is never used as text color; verify any new color pairing against WCAG AA before use.
